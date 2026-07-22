@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JF-Ultimo Co. — Organizational Development Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FDFCF7;
+    --ink:#1C1912;
+    --ink-dim:#5A5342;
+    --cream:#F6F2E6;
+    --cream-dim:#E3DCC5;
+    --gold:#8B6829;
+    --gold-soft:#B99A5D;
+    --green:#33513F;
+    --green-soft:#20342A;
+    --line:#E4DFCF;
+    --card:#F2EEE0;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Newsreader', serif;
+    font-size:18px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+
+  .eyebrow{
+    font-family:'Inter', sans-serif;
+    font-size:12.5px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+  }
+
+  h1,h2,h3{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    line-height:1.1;
+    letter-spacing:0;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(253,252,247,0.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:22px;
+    padding-bottom:22px;
+  }
+  .brand{
+    font-family:'Playfair Display', serif;
+    font-size:21px;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+  .brand span{color:var(--gold);}
+  .navlinks{
+    display:flex;
+    gap:34px;
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .navlinks a{
+    text-decoration:none;
+    color:var(--ink-dim);
+    border-bottom:1px solid transparent;
+    padding-bottom:3px;
+    transition:color .25s ease, border-color .25s ease;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible{
+    color:var(--gold);
+    border-color:var(--gold);
+    outline:none;
+  }
+  .navtoggle{display:none;}
+
+  @media (max-width:760px){
+    .navlinks{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:110px 0 90px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.5fr 0.9fr;
+    gap:60px;
+    align-items:center;
+  }
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr; gap:48px;}
+  }
+  .hero h1{
+    font-size:clamp(40px, 6vw, 64px);
+    margin-top:18px;
+    color:var(--ink);
+  }
+  .hero .lede{
+    margin-top:26px;
+    max-width:52ch;
+    color:var(--ink-dim);
+    font-size:19px;
+  }
+  .hero .lede + .lede{margin-top:16px;}
+
+  .cta-row{
+    margin-top:38px;
+    display:flex;
+    align-items:center;
+    gap:26px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-weight:600;
+    text-decoration:none;
+    padding:16px 30px;
+    border:1px solid var(--ink);
+    color:var(--cream);
+    background:var(--ink);
+    display:inline-block;
+    transition:background .25s ease, color .25s ease, transform .2s ease;
+  }
+  .btn:hover, .btn:focus-visible{
+    background:transparent;
+    color:var(--ink);
+    outline:none;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border:1px solid var(--line);
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible{
+    border-color:var(--gold);
+    color:var(--gold);
+    background:transparent;
+  }
+
+  /* crest / signature */
+  .crest{
+    justify-self:center;
+    width:240px;
+    height:240px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+  .crest::before{
+    content:'';
+    position:absolute;
+    inset:10px;
+    border:1px solid var(--line);
+    border-radius:50%;
+  }
+  .crest-inner{
+    text-align:center;
+    font-family:'Playfair Display', serif;
+  }
+  .crest-mono{
+    font-size:38px;
+    font-weight:500;
+    color:var(--gold);
+    letter-spacing:0.02em;
+  }
+  .crest-sub{
+    margin-top:9px;
+    font-family:'Inter', sans-serif;
+    font-size:9.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    line-height:1.75;
+    max-width:150px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{
+    padding:88px 0;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{border-bottom:none;}
+
+  .section-head{
+    max-width:640px;
+    margin-bottom:52px;
+  }
+  .section-head h2{
+    font-size:clamp(30px, 4vw, 42px);
+    margin-top:14px;
+    color:var(--ink);
+  }
+  .section-head p{
+    margin-top:18px;
+    color:var(--ink-dim);
+    font-size:18px;
+  }
+
+  /* ---------- INTRO PARAGRAPH BLOCK ---------- */
+  .intro-block p{
+    max-width:70ch;
+    color:var(--ink-dim);
+    font-size:19px;
+  }
+  .intro-block p + p{margin-top:20px;}
+
+  /* ---------- SERVICES ---------- */
+  .services{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:760px){
+    .services{grid-template-columns:1fr;}
+  }
+  .service{
+    background:var(--bg);
+    padding:44px 42px;
+  }
+  .service-mark{
+    font-family:'Playfair Display', serif;
+    font-size:15px;
+    color:var(--gold);
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+  }
+  .service h3{
+    margin-top:16px;
+    font-size:25px;
+    color:var(--ink);
+    font-weight:500;
+  }
+  .service p{
+    margin-top:14px;
+    color:var(--ink-dim);
+    font-size:16.5px;
+    line-height:1.7;
+  }
+
+  /* ---------- CHECK LISTS ---------- */
+  .list-two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px 60px;
+  }
+  @media (max-width:700px){
+    .list-two-col{grid-template-columns:1fr;}
+  }
+  .check-item{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+  }
+  .check-item:nth-last-child(-n+1){}
+  .check-mark{
+    flex:none;
+    width:20px;
+    height:20px;
+    margin-top:3px;
+    color:var(--gold);
+  }
+  .check-item span.txt{
+    color:var(--ink-dim);
+    font-size:17.5px;
+  }
+
+  /* ---------- WHO WE SERVE ---------- */
+  .serve-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .serve-pill{
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    letter-spacing:0.03em;
+    color:var(--ink);
+    border:1px solid var(--gold-soft);
+    padding:14px 24px;
+    background:var(--card);
+  }
+
+  /* ---------- BLACK-OWNED BANNER ---------- */
+  .banner{
+    background:var(--green-soft);
+    border-top:1px solid var(--green);
+    border-bottom:1px solid var(--green);
+    padding:64px 0;
+  }
+  .banner .wrap{
+    display:flex;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+  }
+  .banner-seal{
+    flex:none;
+    width:96px;
+    height:96px;
+    border-radius:50%;
+    border:1px solid var(--cream);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Playfair Display', serif;
+    color:var(--cream);
+    font-size:15px;
+    letter-spacing:0.06em;
+    text-align:center;
+    line-height:1.3;
+    padding:8px;
+  }
+  .banner-text h3{
+    font-size:24px;
+    color:var(--cream);
+    font-weight:500;
+  }
+  .banner-text p{
+    margin-top:8px;
+    color:var(--cream-dim);
+    font-size:17px;
+    max-width:60ch;
+  }
+
+  /* ---------- CTA / CONTACT ---------- */
+  .contact{
+    text-align:center;
+    padding:110px 0 120px;
+  }
+  .contact h2{
+    font-size:clamp(34px, 5vw, 52px);
+    color:var(--ink);
+    max-width:16ch;
+    margin:18px auto 0;
+  }
+  .contact p{
+    max-width:60ch;
+    margin:24px auto 0;
+    color:var(--ink-dim);
+    font-size:19px;
+  }
+  .contact .btn{margin-top:38px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:44px 0;
+    border-top:1px solid var(--line);
+  }
+  footer .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  footer p{
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    color:var(--ink-dim);
+    letter-spacing:0.02em;
+  }
+  footer .foot-gold{color:var(--gold);}
+
+  /* fade-in on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">JF-Ultimo <span>Co.</span></div>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#who-we-serve">Who We Serve</a>
+      <a href="#results">Results</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Organizational Development Consulting</div>
+      <h1>Build stronger teams. Lead change with confidence.</h1>
+      <p class="lede">JF-Ultimo Co. partners with small businesses to strengthen leadership, improve team performance, and successfully manage organizational change. We help organizations develop practical strategies that increase employee engagement, improve communication, and create sustainable growth.</p>
+      <p class="lede">Whether your business is navigating expansion, restructuring, leadership transitions, or workplace challenges, our customized consulting services are designed to help your people and your organization succeed.</p>
+      <div class="cta-row">
+        <a href="#contact" class="btn">Schedule a Consultation</a>
+        <a href="#services" class="btn btn-ghost">Explore Our Services</a>
+      </div>
+    </div>
+    <div class="crest">
+      <div class="crest-inner">
+        <div class="crest-mono">JF</div>
+        <div class="crest-sub">Black-Owned<br>Founder-Led</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Services</div>
+      <h2>Consulting built around your people</h2>
+      <p>Four core disciplines, applied to the specific realities of your organization.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="services reveal">
+      <div class="service">
+        <div class="service-mark">Change Management</div>
+        <h3>Navigate change with a clear plan</h3>
+        <p>Navigate organizational change with confidence through structured planning, employee engagement, communication strategies, and implementation support that minimizes disruption and increases adoption.</p>
+      </div>
+      <div class="service">
+        <div class="service-mark">Leadership Development</div>
+        <h3>Grow leaders who inspire results</h3>
+        <p>Develop confident, effective leaders through coaching, leadership assessments, skills development, and strategic guidance that empowers managers to inspire high-performing teams.</p>
+      </div>
+      <div class="service">
+        <div class="service-mark">Team Development</div>
+        <h3>Build trust across your teams</h3>
+        <p>Strengthen collaboration, trust, and accountability through team-building workshops, conflict resolution strategies, communication improvement, and performance enhancement programs.</p>
+      </div>
+      <div class="service">
+        <div class="service-mark">Custom Consulting</div>
+        <h3>Solutions built for your organization</h3>
+        <p>Every organization is unique. We design customized solutions based on your business goals, culture, and workforce needs to improve organizational effectiveness and long-term success.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why-us">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why Choose JF&#8209;Ultimo Co.</div>
+      <h2>A collaborative partner, not a one-size-fits-all firm</h2>
+    </div>
+    <div class="list-two-col reveal">
+      <div class="check-item"><svg class="check-mark" viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7.5 15L17 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="txt">Customized consulting tailored to your business</span></div>
+      <div class="check-item"><svg class="check-mark" viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7.5 15L17 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="txt">Practical, results-driven solutions</span></div>
+      <div class="check-item"><svg class="check-mark" viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7.5 15L17 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="txt">Professional leadership and organizational expertise</span></div>
+      <div class="check-item"><svg class="check-mark" viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7.5 15L17 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="txt">Collaborative approach focused on measurable outcomes</span></div>
+      <div class="check-item"><svg class="check-mark" viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7.5 15L17 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="txt">Dedicated support throughout every stage of organizational change</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="who-we-serve">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Who We Serve</div>
+      <h2>We proudly support</h2>
+    </div>
+    <div class="serve-grid reveal">
+      <div class="serve-pill">Small businesses</div>
+      <div class="serve-pill">Growing organizations</div>
+      <div class="serve-pill">Family-owned businesses</div>
+      <div class="serve-pill">Nonprofit organizations</div>
+      <div class="serve-pill">Business owners &amp; leadership teams</div>
+    </div>
+  </div>
+</section>
+
+<section class="banner">
+  <div class="wrap reveal">
+    <div class="banner-seal">Est.<br>Black-Owned</div>
+    <div class="banner-text">
+      <h3>Proudly Black-owned and founder-led</h3>
+      <p>JF-Ultimo Co. is built on the belief that strong organizations start with strong, invested leadership &mdash; and we bring that same investment to every client relationship we build.</p>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Results You Can Expect</div>
+      <h2>What our consulting helps organizations achieve</h2>
+    </div>
+    <div class="list-two-col reveal">
+      <div class="check-item"><svg class="check-mark" viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7.5 15L17 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="txt">Successfully manage workplace change</span></div>
+      <div class="check-item"><svg class="check-mark" viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7.5 15L17 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="txt">Improve leadership effectiveness</span></div>
+      <div class="check-item"><svg class="check-mark" viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7.5 15L17 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="txt">Increase employee engagement</span></div>
+      <div class="check-item"><svg class="check-mark" viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7.5 15L17 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="txt">Strengthen teamwork and collaboration</span></div>
+      <div class="check-item"><svg class="check-mark" viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7.5 15L17 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="txt">Improve communication across the organization</span></div>
+      <div class="check-item"><svg class="check-mark" viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7.5 15L17 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="txt">Build a positive, resilient workplace culture</span></div>
+      <div class="check-item"><svg class="check-mark" viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7.5 15L17 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="txt">Increase organizational performance and productivity</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow">Get Started</div>
+    <h2>Let's build a stronger organization together</h2>
+    <p>At JF-Ultimo Co., we believe successful organizations are built on strong leadership, engaged employees, and effective change management. Let us help your business navigate change, develop exceptional leaders, and create a workplace where people and performance thrive.</p>
+    <p>Contact JF-Ultimo Co. today to schedule a consultation and discover how our organizational development consulting services can support your business goals.</p>
+    <a href="mailto:hello@jfultimoco.com" class="btn">Schedule a Consultation</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 JF-Ultimo Co. All rights reserved.</p>
+    <p class="foot-gold">Black-Owned &amp; Founder-Led</p>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
